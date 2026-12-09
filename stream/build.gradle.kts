@@ -13,24 +13,21 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    js(IR) {
+    js {
         nodejs()
         browser()
         binaries.library()
-        generateTypeScriptDefinitions()
-
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    freeCompilerArgs.add("-Xenable-suspend-function-exporting")
-                }
-            }
+        compilerOptions {
+            generateTypeScriptDefinitions()
         }
+    }
+
+    compilerOptions {
+        freeCompilerArgs.add("-XXLanguage:+JsAllowExportingSuspendFunctions")
     }
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-    macosX64()
     macosArm64()
     linuxX64()
     mingwX64()
